@@ -48,6 +48,11 @@ define('WP_DEFAULT_THEME', 'starter');
 define('AUTOMATIC_UPDATER_DISABLED', true);
 define('WP_AUTO_UPDATE_CORE', false);
 
+/* INDEXING */
+// Public in production only (web/app/mu-modules/00-wp-cubi-core-mu/src/10-disallow-indexing.php). An intranet or an
+// extranet is never indexed: uncomment, and set the X-Robots-Tag of config/htaccess/htaccess-seo-production to noindex
+// define('WP_CUBI_SITE_PUBLIC', false);
+
 /* SECURITY */
 
 // NOTE: If you need to edit this section, you may need to edit htaccess-security > "Block sensitive WordPress files" and WP_UNHOOKED_CONFIG
@@ -80,7 +85,8 @@ define('WP_CUBI_LOG_MAX_FILES', 30);
 define('WP_CUBI_LOG_CUSTOM_CHANNELS', []);
 
 /* WEBHOOKS */
-define('WP_CUBI_WEBHOOKS_SECRET', '<##WP_CUBI_WEBHOOKS_SECRET##>');
+// One secret per environment, never versioned (WEBHOOKS_SECRET in config/vars.php, asked by robo): empty, no webhook
+define('WP_CUBI_WEBHOOKS_SECRET', (string) (WP_CUBI_CONFIG['WEBHOOKS_SECRET'] ?? ''));
 
 /* PUBLIC URLS */
 define('WP_CUBI_PUBLIC_URLS', [

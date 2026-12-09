@@ -41,6 +41,29 @@ class WebhooksSecretTest extends TestCase
         $this->assertSame('', $this->trigger('s3cr3t-of-staging', ['s3cr3t-of-staging']));
     }
 
+    public function testRunsBeforeTheFrontIsGuarded(): void
+    {
+        $module = dirname(__DIR__, 2) . '/web/app/mu-modules/20-wp-cubi-webhooks/20-wp-cubi-webhooks.php';
+        $code = sprintf(
+            'namespace Globalis\WP\Cubi { function add_action($hook) { echo $hook; } } namespace { require %s; }',
+            var_export($module, true)
+        );
+
+        $output = [];
+        exec(escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg($code) . ' 2>&1', $output);
+
+        // The login wall of the front (EspaceConnecte::guard()) runs on template_redirect
+        $this->assertSame('wp_loaded', implode("\n", $output));
+    }
+
+    public function testNoSecretInTheRepository(): void
+    {
+        $config = (string) file_get_contents(dirname(__DIR__, 2) . '/config/application.php');
+
+        $this->assertStringContainsString("WP_CUBI_CONFIG['WEBHOOKS_SECRET']", $config);
+        $this->assertDoesNotMatchRegularExpression('/WP_CUBI_WEBHOOKS_SECRET\', \'[0-9a-f]{16,}/', $config);
+    }
+
     public function testDisabledWithoutSecret(): void
     {
         $this->assertSame('', $this->trigger(null, ''));

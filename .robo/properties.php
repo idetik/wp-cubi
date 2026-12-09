@@ -42,6 +42,10 @@ return [
         'default' => '/your-project/web',
         'empty' => true,
     ],
+    'WEBHOOKS_SECRET' => [
+        'question' => 'Webhooks secret (deployment webhooks, one per environment)',
+        'default' => bin2hex(random_bytes(16)),
+    ],
     'CHROME_PATH' => [
         'question' => 'Chrome app',
         'default' => '/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome',

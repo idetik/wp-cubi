@@ -11,7 +11,8 @@
 
 namespace Globalis\WP\Cubi;
 
-add_action('template_redirect', __NAMESPACE__ . '\\trigger_webhooks', 10);
+// Before the front is rendered or guarded (template_redirect): a login wall on the front must not block deployments
+add_action('wp_loaded', __NAMESPACE__ . '\\trigger_webhooks', 10);
 
 function trigger_webhooks()
 {
