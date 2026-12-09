@@ -166,8 +166,14 @@ class RoboFile extends \Globalis\WP\Cubi\Robo\RoboFile
         }
     }
 
+    /**
+     * Environment being deployed: its webhooks are called with its own secret (sendWebhookHttpRequest())
+     */
+    protected ?string $deployEnvironment = null;
+
     public function deploy($environment, $gitRevision, $options = ['ignore-assets' => false, 'ignore-composer' => false])
     {
+        $this->deployEnvironment = $environment;
         $deployed = $this->traitDeploy($environment, $gitRevision, $options);
 
         // First deployment: an empty database must be installed right away (install.php is public until then)
@@ -179,6 +185,28 @@ class RoboFile extends \Globalis\WP\Cubi\Robo\RoboFile
         }
 
         return $deployed;
+    }
+
+    /**
+     * wp-cubi-robo reads the secret of the machine that deploys (config/vars.php): each environment has its own
+     * (WEBHOOKS_SECRET in config/vars.<environment>.php), no webhook without one
+     */
+    protected function sendWebhookHttpRequest($site_url, $webhook)
+    {
+        $secret = (string) ($this->getConfig($this->deployEnvironment ?? 'development')['WEBHOOKS_SECRET'] ?? '');
+        if ('' === $secret) {
+            $this->io()->warning(sprintf('No webhooks secret for %s: %s skipped.', $this->deployEnvironment, $webhook));
+            return;
+        }
+
+        $url = self::trailingslashit($site_url) . '?' . http_build_query([
+            'wp-cubi-webhooks-run' => $webhook,
+            'wp-cubi-webhooks-secret' => $secret,
+        ]);
+
+        $this->taskExec((new \Globalis\Robo\Core\Command('curl'))->option('--silent')->option('--show-error')->arg($url)->getCommand())
+            ->printOutput(false)
+            ->run();
     }
 
     /**

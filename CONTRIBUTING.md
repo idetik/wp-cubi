@@ -66,5 +66,11 @@ composer lint                              # PHPCS
   `* * * * * /usr/bin/php8.4 /var/www/<projet>/web/wpcb/wp-cron.php > /dev/null 2>&1`. Sans elle, la file d'attente de
   Coretik (envois d'emails en masse…) et les tâches planifiées ne tournent pas.
 - **Sentry** : `SENTRY_DSN` dans `config/environments/production.php` et `staging.php`.
+- **Webhooks de déploiement** (opcache, règles de réécriture…) : un secret par environnement, `WEBHOOKS_SECRET` dans
+  `config/vars.<env>.php` sur la machine qui déploie et `config/vars.php` sur le serveur (jamais versionné). robo le
+  demande et en propose un aléatoire ; sans secret, les webhooks sont désactivés.
+- **Indexation** : publique en production seulement. Un intranet ou un extranet définit `WP_CUBI_SITE_PUBLIC` à `false`
+  (`config/application.php`) et passe l'en-tête `X-Robots-Tag` de `config/htaccess/htaccess-seo-production` à
+  `noindex, nofollow`.
 - Premier déploiement : `vendor/bin/robo deploy:setup <env>`, `vendor/bin/robo deploy <env> <version>`, puis
   `deploy:seed` (proposé automatiquement sur une base vide).

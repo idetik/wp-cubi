@@ -2,15 +2,19 @@
 
 namespace Globalis\WP\Cubi;
 
-if (WP_ENV === 'production') {
-    define('WP_CUBI_SITE_PUBLIC', true);
+/*
+ * Public in production only, unless the project says otherwise in config/application.php
+ * (an intranet or an extranet is never indexed: define('WP_CUBI_SITE_PUBLIC', false))
+ */
+if (!defined('WP_CUBI_SITE_PUBLIC')) {
+    define('WP_CUBI_SITE_PUBLIC', WP_ENV === 'production');
+}
 
+if (WP_CUBI_SITE_PUBLIC) {
     add_filter('pre_option_blog_public', function () {
         return '1';
     });
 } else {
-    define('WP_CUBI_SITE_PUBLIC', false);
-
     add_filter('pre_option_blog_public', function () {
         return '0';
     });
