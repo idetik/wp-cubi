@@ -10,6 +10,12 @@ parameters:
 			message: '#^Call to an undefined method Coretik\\App\:\:email\(\)\.$#'
 			identifier: method.notFound
 			count: 1
+			path: web/app/themes/starter/src/Services/CallbackRequest/Form.php
+
+		-
+			message: '#^Call to an undefined method Coretik\\App\:\:email\(\)\.$#'
+			identifier: method.notFound
+			count: 1
 			path: web/app/themes/starter/src/Services/Contact/Form.php
 
 		-
@@ -47,12 +53,6 @@ parameters:
 			identifier: parameter.notFound
 			count: 1
 			path: web/app/themes/starter/src/Services/Mapping/Templates.php
-
-		-
-			message: '#^Variable \$_GET on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.variable
-			count: 1
-			path: web/app/themes/starter/src/Services/Migration/Core/Launcher/Admin.php
 
 		-
 			message: '#^Call to an undefined method Coretik\\Core\\Builders\\Interfaces\\BuilderInterface\:\:query\(\)\.$#'
@@ -196,7 +196,7 @@ parameters:
 		-
 			message: '#^Call to an undefined method Coretik\\App\:\:assets\(\)\.$#'
 			identifier: method.notFound
-			count: 8
+			count: 7
 			path: web/app/themes/starter/src/config/assets.php
 
 		-
