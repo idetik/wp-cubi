@@ -70,6 +70,10 @@ Workflow, tests and production checklist: [CONTRIBUTING.md](CONTRIBUTING.md).
 * If your application uses a SMTP server for outgoing emails, configure it in `config/local.php`
 * Image minification: Configure [globalis/wp-cubi-imagemin](https://github.com/globalis-ms/wp-cubi-imagemin) to enable a meaningfull level of uploads / image minification
 
+## Coretik public assets
+
+`vendor/` is out of the web root: `composer install` and `composer update` copy the public assets of Coretik (the prebuilt forms scripts, `window.CoretikForms`) into `extra.coretik.assets-dir` of `composer.json`, `web/app/themes/<theme>/dist/coretik` (ignored by git, published again by each install, deployments included). The starter enqueues them with its `forms.scripts` service when a JSON form or a tunnel is rendered; run `composer run-script coretik-assets` to publish them again by hand. A theme importing the forms sources in its own build removes the service.
+
 ## wp-cron tasks
 
 For an optimal wp-cron setup in production, apply following configuration :

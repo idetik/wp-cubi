@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2f8bd9739679834a1e62bd5199884036",
+    "content-hash": "b06ab5d5f981fd62e9c117f23d7cfd69",
     "packages": [
         {
             "name": "carbonphp/carbon-doctrine-types",
@@ -788,16 +788,16 @@
         },
         {
             "name": "idetik/coretik",
-            "version": "v2.1.0",
+            "version": "v2.5.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/idetik/coretik.git",
-                "reference": "5d66efd74dba7a36422f0bc8ea4f2d16dfbd8a68"
+                "reference": "c1d3bce00aac7f67dc5e3fd402e55b7f12f66899"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/idetik/coretik/zipball/5d66efd74dba7a36422f0bc8ea4f2d16dfbd8a68",
-                "reference": "5d66efd74dba7a36422f0bc8ea4f2d16dfbd8a68",
+                "url": "https://api.github.com/repos/idetik/coretik/zipball/c1d3bce00aac7f67dc5e3fd402e55b7f12f66899",
+                "reference": "c1d3bce00aac7f67dc5e3fd402e55b7f12f66899",
                 "shasum": ""
             },
             "require": {
@@ -862,9 +862,9 @@
             "description": "Idetik WP theme core",
             "support": {
                 "issues": "https://github.com/idetik/coretik/issues",
-                "source": "https://github.com/idetik/coretik/tree/v2.1.0"
+                "source": "https://github.com/idetik/coretik/tree/v2.5.1"
             },
-            "time": "2026-11-26T14:20:42+00:00"
+            "time": "2026-12-10T11:23:08+00:00"
         },
         {
             "name": "idetik/coretik-faker",
@@ -1039,17 +1039,21 @@
         },
         {
             "name": "idetik/starter",
-            "version": "1.3.0",
+            "version": "2.2.0",
             "source": {
                 "type": "git",
                 "url": "git@gitlab.com:idetik-group/packages/themetik/starter.git",
-                "reference": "df8b01a2377db9cf2124a55468685529396ed0c5"
+                "reference": "36dab9935fcdab1f7a354693d2833232317e0870"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://gitlab.com/api/v4/projects/51559843/packages/composer/archives/idetik/starter.zip?sha=df8b01a2377db9cf2124a55468685529396ed0c5",
-                "reference": "df8b01a2377db9cf2124a55468685529396ed0c5",
+                "url": "https://gitlab.com/api/v4/projects/51559843/packages/composer/archives/idetik/starter.zip?sha=36dab9935fcdab1f7a354693d2833232317e0870",
+                "reference": "36dab9935fcdab1f7a354693d2833232317e0870",
                 "shasum": ""
+            },
+            "require": {
+                "idetik/coretik": "^2.5",
+                "php": ">=8.4"
             },
             "type": "wordpress-theme",
             "authors": [
